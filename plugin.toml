@@ -1,0 +1,72 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-alertmanager"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Prometheus Alertmanager alerts subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-alertmanager"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "alertmanager.alert/list",
+  "alertmanager.alert/get",
+  "alertmanager.alert/schema",
+  "alertmanager.alert/create",
+  "alertmanager.alert/update",
+  "alertmanager.alert/status",
+  "health/check",
+]
+subject_kinds = ["alertmanager.alert"]
+
+[[env]]
+key = "ALERTMANAGER_BASE_URL"
+description = "Alertmanager base URL or API v2 base URL, for example http://localhost:9093."
+required = true
+
+[[env]]
+key = "ALERTMANAGER_TOKEN"
+description = "Optional bearer token for Alertmanager API requests."
+required = false
+sensitive = true
+
+[[env]]
+key = "ALERTMANAGER_USERNAME"
+description = "Optional basic auth username."
+required = false
+
+[[env]]
+key = "ALERTMANAGER_PASSWORD"
+description = "Optional basic auth password."
+required = false
+sensitive = true
+
+[[env]]
+key = "ALERTMANAGER_FILTER"
+description = "Optional Alertmanager matcher filter, repeat values separated by commas."
+required = false
+
+[[env]]
+key = "ALERTMANAGER_RECEIVER"
+description = "Optional receiver regex filter for list calls."
+required = false
+
+[[env]]
+key = "ALERTMANAGER_CREATED_BY"
+description = "Created-by value used for silences created through Animus."
+required = false
+
+[[env]]
+key = "ALERTMANAGER_SILENCE_MINUTES"
+description = "Default silence duration in minutes for blocked status updates. Defaults to 60."
+required = false
